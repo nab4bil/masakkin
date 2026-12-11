@@ -1,0 +1,44 @@
+<script setup>
+const footerLinks = [
+  { to: '/', label: 'Beranda' },
+  { to: '/resep', label: 'Daftar Resep' },
+  { to: '/kategori', label: 'Kategori' },
+  { to: '/favorit', label: 'Favorit' },
+  { to: '/tentang', label: 'Tentang Kami' }
+]
+</script>
+
+<template>
+  <footer class="bg-[#FFD5BE] text-[#7C3F1D] mt-auto">
+    <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 pt-10 pb-8">
+      <div class="flex flex-col sm:flex-row items-start justify-between gap-8 pb-8 border-b border-[#7C3F1D]/25">
+        <!-- Brand Info -->
+        <div class="max-w-[440px] space-y-2.5">
+          <router-link to="/" class="inline-block font-display text-[20px] font-black tracking-tight text-[#7C3F1D]">
+            <span class="text-[#D66D33]">masak</span>kin
+          </router-link>
+          <p class="text-xs leading-[1.6] text-[#7C3F1D]/90 text-justify">
+            Menjaga dan melestarikan kekayaan kuliner warisan leluhur Nusantara melalui dokumentasi resep digital yang otentik, mudah diikuti, dan dapat diakses siapa saja.
+          </p>
+        </div>
+
+        <!-- Navigasi Cepat -->
+        <div class="sm:text-right space-y-2">
+          <h4 class="text-lg sm:text-[20px] font-black text-[#7C3F1D]">Navigasi Cepat</h4>
+          <ul class="space-y-1 text-xs text-[#7C3F1D]/90">
+            <li v-for="link in footerLinks" :key="link.to">
+              <router-link :to="link.to" class="hover:text-[#D66D33] transition-colors">
+                {{ link.label }}
+              </router-link>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="pt-6 text-xs text-[#7C3F1D]/85">
+        <p>© 2026 masakkin. Hak Cipta Dilindungi. Dibuat dengan penuh rasa bangga.</p>
+      </div>
+    </div>
+  </footer>
+</template>
