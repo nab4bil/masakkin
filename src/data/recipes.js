@@ -129,7 +129,8 @@ const baseRecipes = [
       'Tumis Bumbu: Haluskan bumbu halus, kemudian tumis bersama dengan serai, daun salam, kayu manis, dan cengkih hingga harum.',
       'Masak Kuah: Tuangkan tumisan bumbu ke dalam kaldu ayam. Tambahkan kaldu bubuk ayam, merica, garam, dan gula secukupnya. Masak hingga kuah mendidih dan bumbu meresap.',
       'Penyajian: Siapkan mangkuk saji, taruh bihun, potongan kentang, suwiran ayam, seledri, dan daun bawang. Tuang kuah soto yang masih panas ke dalam mangkuk. Tambahkan bawang goreng dan telur rebus di atasnya. Sajikan dengan irisan jeruk nipis di sampingnya.'
-    ]
+    ],
+    tip: 'Gunakan ayam kampung asli dan rebus dengan api kecil agar kuah kaldu bening namun tetap kaya rasa serta aroma rempah cengkih dan kayu manis keluar sempurna.'
   },
   {
     id: 'sop-konro',
@@ -164,7 +165,8 @@ const baseRecipes = [
       'Haluskan kluwek, bawang merah, bawang putih, kemiri, dan ketumbar lalu tumis bersama kayu manis dan cengkih.',
       'Masukkan tumisan bumbu ke dalam panci rebusan iga, masak dengan api kecil hingga meresap.',
       'Sajikan hangat bersama taburan bawang goreng, daun bawang, dan perasan jeruk nipis.'
-    ]
+    ],
+    tip: 'Pilih kluwek yang tidak pahit dengan mencicipi sedikit isinya terlebih dahulu, lalu rendam dengan air hangat sebelum dihaluskan agar warna kuah hitam merata.'
   },
   {
     id: 'iwak-tempe',
@@ -197,7 +199,8 @@ const baseRecipes = [
       'Susun tempe di wajan bersama air kelapa, gula merah, daun salam, lengkuas, dan bumbu halus.',
       'Ungkep dengan api kecil hingga air menyusut dan bumbu meresap.',
       'Goreng sebentar dalam minyak panas hingga kecokelatan, lalu sajikan.'
-    ]
+    ],
+    tip: 'Saat menggoreng tempe bacem, gunakan api sedang sebentar saja karena kandungan gula merah membuat permukaannya cepat kecokelatan.'
   },
   {
     id: 'kapurung',
@@ -229,7 +232,8 @@ const baseRecipes = [
       'Seduh tepung sagu dengan air mendidih sambil diaduk cepat hingga bening dan kenyal, lalu pulung bulat-bulat dengan sumpit.',
       'Rebus sayuran hijau dan jagung manis dalam kuah kaldu ikan.',
       'Campurkan bulatan sagu, sayuran, kacang tanah halus, dan kuah ikan asam pedas. Sajikan hangat.'
-    ]
+    ],
+    tip: 'Seduh tepung sagu menggunakan air yang benar-benar mendidih sambil diaduk cepat agar adonan sagu matang bening, kenyal, dan tidak bertepung.'
   },
   {
     id: 'saksang-lomok-lomok',
@@ -260,7 +264,8 @@ const baseRecipes = [
       'Masukkan potongan daging, aduk hingga berubah warna.',
       'Tambahkan air secukupnya dan masak hingga daging empuk.',
       'Masukkan kelapa sangrai halus dan andaliman, aduk rata hingga kuah mengental lalu angkat.'
-    ]
+    ],
+    tip: 'Masukkan andaliman pada tahap akhir memasak agar aroma sitrusnya tetap segar dan sensasi getir pedas khas Batak tidak hilang.'
   },
   {
     id: 'bubur-bassang',
@@ -291,7 +296,8 @@ const baseRecipes = [
       'Tuangkan santan dan masukkan daun pandan serta garam, aduk perlahan agar santan tidak pecah.',
       'Masukkan larutan tepung terigu untuk mengentalkan bubur.',
       'Sajikan hangat dalam mangkuk dengan taburan gula pasir.'
-    ]
+    ],
+    tip: 'Rendam jagung pulut terlebih dahulu sebelum direbus agar biji jagung lebih cepat lunak dan tekstur bubur terasa lembut.'
   },
   {
     id: 'coto-makassar',
@@ -323,7 +329,8 @@ const baseRecipes = [
       'Tumis bumbu halus coto hingga matang wangi.',
       'Masukkan tumisan bumbu dan kacang tanah halus ke dalam rebusan kaldu daging.',
       'Masak hingga kuah mengental dan sajikan hangat bersama ketupat.'
-    ]
+    ],
+    tip: 'Gunakan air cucian beras pertama (tajin) untuk merebus daging agar kuah coto memiliki kekentalan alami yang gurih berpadu dengan kacang tanah sangrai.'
   },
   {
     id: 'rendang-daging',
@@ -355,7 +362,8 @@ const baseRecipes = [
       'Masukkan santan kelapa, aduk perlahan secara teratur dengan api sedang agar santan tidak pecah.',
       'Ketika santan mulai mengeluarkan minyak kemerahan, masukkan potongan daging sapi.',
       'Kecilkan api kompor dan aduk sesekali hingga santan mengering dan berubah warna menjadi cokelat tua kehitaman.'
-    ]
+    ],
+    tip: 'Setelah santan menyusut, kecilkan api ke paling rendah dan aduk perlahan dari dasar wajan agar rendang terkaramelisasi sempurna tanpa gosong.'
   },
   {
     id: 'rawon-surabaya',
@@ -387,7 +395,8 @@ const baseRecipes = [
       'Haluskan isi kluwek bersama bumbu halus lainnya lalu tumis hingga harum.',
       'Tuangkan tumisan bumbu ke dalam panci kaldu daging, masak dengan api kecil agar bumbu meresap.',
       'Sajikan selagi panas lengkap dengan taoge pendek, sambal terasi, dan telur asin.'
-    ]
+    ],
+    tip: 'Tumis bumbu kluwek hingga benar-benar matang dan berminyak sebelum dituang ke kaldu agar aroma rawon harum tanpa rasa langu.'
   },
   {
     id: 'ayam-betutu',
@@ -418,7 +427,8 @@ const baseRecipes = [
       'Balurkan bumbu secara merata ke seluruh permukaan dan rongga perut ayam kampung.',
       'Bungkus ayam rapat-rapat menggunakan daun pisang berlapis.',
       'Kukus selama 90 menit hingga empuk lalu panggang sebentar untuk aroma asap khas Bali.'
-    ]
+    ],
+    tip: 'Pijat-pijat daging ayam saat membalurkan Base Genep dan lapisi daun pisang rapat-rapat agar sari bumbu meresap hingga ke tulang.'
   },
   {
     id: 'pempek-palembang',
@@ -449,7 +459,8 @@ const baseRecipes = [
       'Masukkan tepung tapioka sedikit demi sedikit hingga adonan bisa dibentuk.',
       'Bentuk mangkuk kantung, isi dengan telur ayam mentah, rekatkan pinggirannya lalu rebus hingga mengapung.',
       'Goreng sebentar hingga berkulit, potong-potong, dan siram kuah cuko.'
-    ]
+    ],
+    tip: 'Pastikan ikan giling dan air es dalam kondisi dingin saat diuleni, serta jangan mengaduk terlalu lama setelah tepung masuk agar pempek tetap empuk dan kenyal.'
   },
   {
     id: 'gudeg-jogja',
@@ -480,7 +491,8 @@ const baseRecipes = [
       'Masukkan potongan nangka muda, bumbu halus, telur rebus, dan gula aren.',
       'Tuangkan santan kelapa secara bertahap dan masak dengan api kecil selama 4 jam hingga meresap.',
       'Sajikan bersama areh santan kental dan sambal goreng krecek.'
-    ]
+    ],
+    tip: 'Gunakan nangka muda yang masih padat dan masak dengan api sangat kecil dalam panci tertutup agar manis gula aren meresap tanpa membuat nangka hancur.'
   },
   {
     id: 'ketupat-kandangan',
@@ -511,7 +523,8 @@ const baseRecipes = [
       'Tumis bumbu halus bersama serai, kayu manis, dan kapulaga sampai wangi.',
       'Tuangkan santan kelapa, masak sambil diaduk perlahan hingga mendidih dan mengental.',
       'Masukkan ikan gabus asap dan telur rebus sebentar agar bumbu meresap, lalu siram di atas ketupat.'
-    ]
+    ],
+    tip: 'Asap atau panggang ikan haruan hingga kulitnya kering harum sebelum dimasukkan ke kuah santan agar aroma asapnya berpadu kuat dengan kuah rempah.'
   }
 ]
 
@@ -534,7 +547,8 @@ const styleTemplates = {
       'Haluskan bumbu rempah lalu tumis hingga harum matang dan tidak langu.',
       'Masukkan tumisan bumbu ke dalam panci kuah kaldu, bumbui garam dan lada secukupnya.',
       'Masak hingga mendidih sempurna lalu sajikan hangat dengan taburan pelengkap.'
-    ]
+    ],
+    tip: 'Sangrai rempah kering sebentar sebelum dihaluskan dan gunakan api kecil saat merebus kaldu agar kuah tetap bening harum dan tidak keruh.'
   },
   bakar: {
     prepTime: '25 Menit',
@@ -553,7 +567,8 @@ const styleTemplates = {
       'Tumis bumbu oles halus hingga wangi dan mengental bersama kecap manis.',
       'Balurkan bumbu secara merata lalu panggang di atas bara api atau wajan pemanggang.',
       'Bolak-balik sambil dioles sisa bumbu hingga matang berkaramel, lalu sajikan.'
-    ]
+    ],
+    tip: 'Diamkan bahan yang sudah dilumuri bumbu marinasi minimal 20 menit dan olesi sisa bumbu secara bertahap saat memanggang agar hasilnya berkaramel merata.'
   },
   gulai: {
     prepTime: '25 Menit',
@@ -572,7 +587,8 @@ const styleTemplates = {
       'Tuangkan santan kelapa sambil terus diaduk perlahan agar santan tidak pecah.',
       'Masukkan bahan utama dan asam kandis, masak dengan api sedang hingga empuk.',
       'Kecilkan api hingga kuah sedikit menyusut dan bumbu meresap, lalu angkat.'
-    ]
+    ],
+    tip: 'Aduk santan secara perlahan dan terus-menerus begitu mulai mendidih dengan api sedang agar santan tidak pecah dan kuah tetap lembut.'
   },
   tumis: {
     prepTime: '15 Menit',
@@ -591,7 +607,8 @@ const styleTemplates = {
       'Tumis bawang merah, bawang putih, cabai, daun salam, dan lengkuas hingga wangi.',
       'Masukkan bahan utama dan aduk rata dengan api sedang.',
       'Bumbui garam serta gula secukupnya, masak hingga matang meresap lalu sajikan.'
-    ]
+    ],
+    tip: 'Panaskan wajan hingga benar-benar panas lalu tumis bumbu sampai tercium aroma harum dan matang sebelum memasukkan bahan utama agar tidak langu.'
   },
   kue: {
     prepTime: '25 Menit',
@@ -610,7 +627,8 @@ const styleTemplates = {
       'Tuangkan santan kelapa sedikit demi sedikit sambil diaduk hingga adonan licin.',
       'Kukus atau panggang bersama daun pandan wangi hingga matang dan beraroma harum.',
       'Dinginkan sejenak, potong rapi, dan sajikan sebagai kudapan tradisional.'
-    ]
+    ],
+    tip: 'Gunakan santan perasan pertama dari kelapa tua segar dan saring adonan sebelum dikukus atau dipanggang agar tekstur kue halus dan tidak bergerindil.'
   }
 }
 
@@ -638,7 +656,8 @@ const createRegionalRecipes = (region, entries, startSeed) =>
       description: desc,
       ingredients: tpl.ingredients(mainIngredient),
       pelengkap: tpl.pelengkap,
-      steps: tpl.steps
+      steps: tpl.steps,
+      tip: tpl.tip
     }
   })
 

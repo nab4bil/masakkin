@@ -1,9 +1,12 @@
 <script setup>
 import PageHeader from '../components/PageHeader.vue'
 import RelatedRecipesSection from '../components/RelatedRecipesSection.vue'
-import { recipes } from '../data/recipes'
+import { recipes, categories } from '../data/recipes'
 
-const sampleRecipes = recipes.slice(1, 9)
+// Ambil perwakilan resep dari seluruh wilayah kepulauan (maksimal 8)
+const sampleRecipes = categories
+  .flatMap(cat => recipes.filter(r => r.region === cat.name).slice(0, 2))
+  .slice(0, 8)
 
 const valuePillars = [
   {
@@ -14,7 +17,7 @@ const valuePillars = [
   {
     type: 'region',
     title: 'Terstruktur Per Pulau',
-    desc: 'Dikelompokkan per wilayah kepulauan agar kekayaan rempah tiap daerah mudah dikenali.'
+    desc: `Dikelompokkan ke dalam ${categories.length} wilayah kepulauan dengan total ${recipes.length} resep Nusantara.`
   },
   {
     type: 'bookmark',

@@ -1,4 +1,6 @@
 <script setup>
+const currentYear = new Date().getFullYear()
+
 const footerLinks = [
   { to: '/', label: 'Beranda' },
   { to: '/resep', label: 'Daftar Resep' },
@@ -37,7 +39,7 @@ const footerLinks = [
 
       <!-- Copyright -->
       <div class="pt-6 text-xs text-[#7C3F1D]/85">
-        <p>© 2026 masakkin. Hak Cipta Dilindungi. Dibuat dengan penuh rasa bangga.</p>
+        <p>© {{ currentYear }} masakkin. Hak Cipta Dilindungi. Dibuat dengan penuh rasa bangga.</p>
       </div>
     </div>
   </footer>

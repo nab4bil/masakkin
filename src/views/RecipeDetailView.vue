@@ -167,7 +167,7 @@ const recipeMeta = computed(() => [
             <span>Tips Dapur Tradisional</span>
           </h3>
           <p class="text-xs sm:text-sm text-[#7C3F1D]/85 leading-relaxed">
-            Gunakan api kecil hingga sedang saat menumis rempah halus agar minyak alaminya keluar sempurna tanpa membuat bumbu gosong.
+            {{ recipe.tip }}
           </p>
         </div>
       </div>

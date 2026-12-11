@@ -4,10 +4,15 @@ import FeaturedMenuSection from '../components/FeaturedMenuSection.vue'
 import CategoryCard from '../components/CategoryCard.vue'
 import { recipes, categories } from '../data/recipes'
 
-const featuredMain = recipes[0]
-const featuredGrid = recipes.slice(1, 7)
+const featuredList = recipes.filter(r => r.featured)
+const featuredMain = featuredList[0] || recipes[0]
+const featuredGrid = featuredList.slice(1, 7)
 
-// 4 kartu Resep Antar Pulau di Beranda: Jawa, Sulawesi, Sumatera, dan Lainnya -> /kategori
+const extraRegions = categories.slice(3)
+const extraCount = extraRegions.reduce((sum, c) => sum + c.count, 0)
+const extraNames = extraRegions.map(c => c.name).join(', ')
+
+// 4 kartu Resep Antar Pulau di Beranda: 3 pulau utama + Lainnya -> /kategori
 const homeCategories = [
   categories[0],
   categories[1],
@@ -15,7 +20,7 @@ const homeCategories = [
   {
     id: 'lainnya',
     name: 'Lainnya',
-    tagline: 'Jelajahi Resep Kepulauan Lainnya',
+    tagline: `${extraCount} Resep ${extraNames}`,
     image: categories[4].image,
     to: '/kategori',
     isMoreCard: true
