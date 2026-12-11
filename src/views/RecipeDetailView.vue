@@ -133,10 +133,9 @@ const recipeMeta = computed(() => [
 
     <hr class="border-[#7C3F1D]/15" />
 
-    <!-- Main Content Split: Bahan Checklist (Left) + Cara Membuat (Right) -->
+    <!-- Main Content Split: Bahan & Pelengkap (Left) + Cara Membuat (Right) -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
       <RecipeIngredientsCard
-        :recipe-id="recipe.id"
         :ingredients="recipe.ingredients"
         :pelengkap="recipe.pelengkap"
       />

@@ -10,8 +10,6 @@ const { getBookmark, saveBookmark, removeWithUndo, isBookmarked } = useBookmarks
 const { showToast } = useToast()
 
 const userNote = ref('')
-const sendToEmail = ref(false)
-const emailInput = ref('')
 const isSuccess = ref(false)
 const successText = ref('')
 
@@ -26,8 +24,6 @@ watch(
     if (!open || !recipe.value) return
     const existing = getBookmark(recipe.value.id)
     userNote.value = existing ? existing.note : ''
-    sendToEmail.value = false
-    emailInput.value = ''
     isSuccess.value = false
   }
 )
@@ -117,26 +113,6 @@ const handleRemove = () => {
               placeholder="Contoh: Kurangi cabai atau pakai ayam kampung..."
               class="w-full p-3 rounded-xl border border-[#7C3F1D]/30 text-sm text-[#7C3F1D] placeholder-[#7C3F1D]/40 focus:border-[#7C3F1D] focus:ring-2 focus:ring-[#7C3F1D]/20 outline-none resize-none"
             ></textarea>
-          </div>
-
-          <div class="space-y-2">
-            <label class="flex items-center gap-2 cursor-pointer select-none text-xs text-[#7C3F1D]">
-              <input
-                type="checkbox"
-                v-model="sendToEmail"
-                class="rounded text-[#7C3F1D] focus:ring-[#7C3F1D]"
-              />
-              <span>Kirim salinan resep ke email saya</span>
-            </label>
-
-            <input
-              v-if="sendToEmail"
-              v-model="emailInput"
-              type="email"
-              required
-              placeholder="nama@email.com"
-              class="w-full px-3 py-2 rounded-xl border border-[#7C3F1D]/30 text-xs text-[#7C3F1D] focus:border-[#7C3F1D] outline-none"
-            />
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2">
