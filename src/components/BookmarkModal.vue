@@ -120,7 +120,7 @@ const handleRemove = () => {
               v-if="alreadySaved"
               type="button"
               @click="handleRemove"
-              class="px-3.5 py-2 rounded-xl text-xs font-bold text-red-600 border border-red-200 hover:bg-red-50 transition cursor-pointer"
+              class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm transition cursor-pointer"
             >
               Hapus Favorit
             </button>
@@ -138,7 +138,7 @@ const handleRemove = () => {
                 type="submit"
                 class="px-5 py-2.5 rounded-xl bg-[#7C3F1D] hover:bg-[#D66D33] text-white font-bold text-xs tracking-wider uppercase transition shadow-sm cursor-pointer"
               >
-                {{ alreadySaved ? 'Simpan Perubahan' : 'Simpan Resep' }}
+                {{ alreadySaved ? 'Simpan' : 'Simpan Resep' }}
               </button>
             </div>
           </div>
