@@ -1,6 +1,6 @@
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref, computed, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import PageHeader from '../components/PageHeader.vue'
 import RecipeCard from '../components/RecipeCard.vue'
 import FilterBar from '../components/FilterBar.vue'
@@ -8,25 +8,29 @@ import PaginationBar from '../components/PaginationBar.vue'
 import { recipes, categories } from '../data/recipes'
 
 const route = useRoute()
+const router = useRouter()
 
-const search = ref('')
-const selectedRegion = ref('Semua')
 const regions = ['Semua', ...categories.map(c => c.name)]
+
+const search = computed(() => (route.query.q ? String(route.query.q) : ''))
+const selectedRegion = computed(() => (route.query.region ? String(route.query.region) : 'Semua'))
 
 const currentPage = ref(1)
 const perPage = 16
 
-const applyRouteQuery = () => {
-  search.value = route.query.q ? String(route.query.q) : ''
-  selectedRegion.value = route.query.region ? String(route.query.region) : 'Semua'
-  currentPage.value = 1
-}
-
-onMounted(applyRouteQuery)
-watch(() => route.query, applyRouteQuery)
 watch([search, selectedRegion], () => {
   currentPage.value = 1
 })
+
+const selectRegion = (region) => {
+  const nextQuery = { ...route.query }
+  if (region === 'Semua') {
+    delete nextQuery.region
+  } else {
+    nextQuery.region = region
+  }
+  router.replace({ path: '/resep', query: nextQuery })
+}
 
 const filteredRecipes = computed(() => {
   const query = search.value.toLowerCase().trim()
@@ -90,9 +94,8 @@ const handlePageChange = (page) => {
 }
 
 const resetFilter = () => {
-  search.value = ''
-  selectedRegion.value = 'Semua'
   currentPage.value = 1
+  router.replace({ path: '/resep', query: {} })
 }
 </script>
 
@@ -100,14 +103,14 @@ const resetFilter = () => {
   <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10 space-y-7">
     <PageHeader
       title="Temukan Resep Nusantara Kesukaanmu!"
-      subtitle="Temukan racikan autentik dari berbagai pelosok Indonesia. Rasakan tiap racikan masakan antar daerah yang kaya akan rasa."
+      subtitle="Temukan racikan autentik dari berbagai pelosok Indonesia. Pilih pulau di bawah atau cari lewat kotak pencarian di atas."
     />
 
+    <!-- Filter Pill Pulau -->
     <FilterBar
-      v-model:search="search"
-      v-model:selectedRegion="selectedRegion"
+      :selected-region="selectedRegion"
       :regions="regions"
-      placeholder="cari resep..."
+      @update:selectedRegion="selectRegion"
     />
 
     <!-- Active Filter Status Bar -->

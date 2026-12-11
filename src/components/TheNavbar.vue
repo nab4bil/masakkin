@@ -1,8 +1,9 @@
 <script setup>
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useBookmarks } from '../composables/useBookmarks'
 
+const route = useRoute()
 const router = useRouter()
 const isMobileMenuOpen = ref(false)
 const searchQuery = ref('')
@@ -15,10 +16,51 @@ const navLinks = [
   { to: '/tentang', label: 'Tentang kami', mobileLabel: 'Tentang kami' }
 ]
 
+// Sinkronkan input Navbar dengan query ?q= saat navigasi atau saat filter di-reset
+watch(
+  () => route.query.q,
+  (q) => {
+    const nextQ = q ? String(q) : ''
+    if (nextQ !== searchQuery.value.trim()) {
+      searchQuery.value = nextQ
+    }
+  },
+  { immediate: true }
+)
+
+const syncCatalogQuery = (value) => {
+  if (route.path !== '/resep') return
+  const nextQuery = { ...route.query }
+  if (value.trim()) {
+    nextQuery.q = value.trim()
+  } else {
+    delete nextQuery.q
+  }
+  router.replace({ path: '/resep', query: nextQuery })
+}
+
+const handleInput = (event) => {
+  const val = event.target.value
+  searchQuery.value = val
+  syncCatalogQuery(val)
+}
+
+const clearSearch = () => {
+  searchQuery.value = ''
+  syncCatalogQuery('')
+}
+
 const handleSearch = () => {
   const query = searchQuery.value.trim()
-  if (!query) return
-  router.push({ path: '/resep', query: { q: query } })
+  const nextQuery = route.path === '/resep' ? { ...route.query } : {}
+
+  if (query) {
+    nextQuery.q = query
+  } else {
+    delete nextQuery.q
+  }
+
+  router.push({ path: '/resep', query: nextQuery })
   isMobileMenuOpen.value = false
 }
 </script>
@@ -34,15 +76,25 @@ const handleSearch = () => {
           </span>
         </router-link>
 
-        <!-- Search Bar (Desktop Center) -->
+        <!-- Search Bar (Desktop Center - Satu-satunya search bar global) -->
         <form @submit.prevent="handleSearch" class="hidden md:flex items-center relative w-72 lg:w-[460px] xl:w-[540px]">
           <input
-            v-model="searchQuery"
+            :value="searchQuery"
+            @input="handleInput"
             type="text"
             placeholder="cari resep..."
             aria-label="Cari resep"
-            class="w-full h-[38px] pl-5 pr-11 rounded-full border border-[#7C3F1D] bg-transparent focus:bg-white/60 focus:outline-none focus:ring-2 focus:ring-[#7C3F1D]/30 text-sm lg:text-base font-medium text-[#7C3F1D] placeholder-[#7C3F1D]/35 transition"
+            class="w-full h-[38px] pl-5 pr-16 rounded-full border border-[#7C3F1D] bg-white/45 focus:bg-white/80 focus:outline-none focus:ring-2 focus:ring-[#7C3F1D]/30 text-sm lg:text-base font-medium text-[#7C3F1D] placeholder-[#7C3F1D]/40 transition"
           />
+          <button
+            v-if="searchQuery"
+            @click="clearSearch"
+            type="button"
+            aria-label="Hapus pencarian"
+            class="absolute right-10 text-xs font-bold text-[#7C3F1D]/60 hover:text-[#7C3F1D] px-1.5 cursor-pointer"
+          >
+            ✕
+          </button>
           <button
             type="submit"
             aria-label="Jalankan pencarian"
@@ -108,12 +160,22 @@ const handleSearch = () => {
       <div v-show="isMobileMenuOpen" class="md:hidden py-4 border-t border-[#7C3F1D]/20 space-y-3">
         <form @submit.prevent="handleSearch" class="relative mb-3">
           <input
-            v-model="searchQuery"
+            :value="searchQuery"
+            @input="handleInput"
             type="text"
             placeholder="cari resep..."
             aria-label="Cari resep"
-            class="w-full pl-4 pr-10 py-2 rounded-full border border-[#7C3F1D] bg-white/70 text-sm text-[#7C3F1D] placeholder-[#7C3F1D]/40 focus:outline-none"
+            class="w-full pl-4 pr-14 py-2 rounded-full border border-[#7C3F1D] bg-white/75 text-sm text-[#7C3F1D] placeholder-[#7C3F1D]/40 focus:outline-none"
           />
+          <button
+            v-if="searchQuery"
+            @click="clearSearch"
+            type="button"
+            aria-label="Hapus pencarian"
+            class="absolute right-9 top-2 text-xs font-bold text-[#7C3F1D]/60 px-1"
+          >
+            ✕
+          </button>
           <button type="submit" class="absolute right-3.5 top-2.5 text-[#7C3F1D]" aria-label="Cari">
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
