@@ -68,7 +68,7 @@ const handleSearch = () => {
 <template>
   <header class="sticky top-0 z-40 bg-[#FFD5BE] border-b border-[#7C3F1D]/25">
     <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
-      <div class="flex items-center justify-between h-20 md:h-[96px] gap-6">
+      <div class="flex items-center justify-between h-20 md:h-[96px] gap-4 lg:gap-6">
         <!-- Logo -->
         <router-link to="/" class="flex items-center shrink-0">
           <span class="font-display text-xl sm:text-2xl font-black tracking-tight text-[#7C3F1D]">
@@ -77,7 +77,7 @@ const handleSearch = () => {
         </router-link>
 
         <!-- Search Bar (Desktop Center - Satu-satunya search bar global) -->
-        <form @submit.prevent="handleSearch" class="hidden md:flex items-center relative w-72 lg:w-[460px] xl:w-[540px]">
+        <form @submit.prevent="handleSearch" class="hidden md:flex items-center relative md:w-52 lg:w-[440px] xl:w-[540px]">
           <input
             :value="searchQuery"
             @input="handleInput"
@@ -107,12 +107,12 @@ const handleSearch = () => {
         </form>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-6 lg:gap-[26px]" aria-label="Navigasi utama">
+        <nav class="hidden md:flex items-center gap-4 lg:gap-[26px]" aria-label="Navigasi utama">
           <router-link
             v-for="link in navLinks"
             :key="link.to"
             :to="link.to"
-            class="text-base lg:text-[18px] font-medium text-[#7C3F1D] hover:text-[#D66D33] transition-colors flex items-center gap-1.5 whitespace-nowrap"
+            class="text-sm lg:text-[18px] font-medium text-[#7C3F1D] hover:text-[#D66D33] transition-colors flex items-center gap-1.5 whitespace-nowrap"
             active-class="font-bold underline underline-offset-4"
           >
             <span>{{ link.label }}</span>
