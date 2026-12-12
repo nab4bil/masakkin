@@ -42,14 +42,9 @@ const homeCategories = [
     </div>
 
     <section class="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
-      <div class="flex items-end justify-between gap-4 mb-5">
-        <h2 class="font-display text-2xl sm:text-[32px] font-black text-[#7C3F1D] tracking-tight">
-          Resep Antar Pulau
-        </h2>
-        <router-link to="/daerah" class="text-xs sm:text-sm font-bold text-[#7C3F1D] hover:text-[#D66D33] transition-colors">
-          Lihat Semua Daerah &rarr;
-        </router-link>
-      </div>
+      <h2 class="font-display text-2xl sm:text-[32px] font-black text-[#7C3F1D] tracking-tight mb-5">
+        Resep Antar Pulau
+      </h2>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <CategoryCard
