@@ -11,7 +11,7 @@ const { savedCount } = useBookmarks()
 
 const navLinks = [
   { to: '/resep', label: 'Resep', mobileLabel: 'Resep' },
-  { to: '/kategori', label: 'Kategori', mobileLabel: 'Kategori' },
+  { to: '/daerah', label: 'Daerah', mobileLabel: 'Daerah' },
   { to: '/favorit', label: 'Favorit', mobileLabel: 'Favorit', showBadge: true },
   { to: '/tentang', label: 'Tentang kami', mobileLabel: 'Tentang kami' }
 ]

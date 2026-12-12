@@ -16,8 +16,8 @@ const valuePillars = [
   },
   {
     type: 'region',
-    title: 'Terstruktur Per Pulau',
-    desc: `Dikelompokkan ke dalam ${categories.length} wilayah kepulauan dengan total ${recipes.length} resep Nusantara.`
+    title: 'Terstruktur Per Daerah',
+    desc: `Dikelompokkan ke dalam ${categories.length} daerah kepulauan dengan total ${recipes.length} resep Nusantara.`
   },
   {
     type: 'bookmark',

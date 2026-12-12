@@ -401,7 +401,7 @@ const baseRecipes = [
   {
     id: 'ayam-betutu',
     title: 'Ayam Betutu Gilimanuk',
-    region: 'Bali & NT',
+    region: 'Bali',
     city: 'Gilimanuk, Bali',
     prepTime: '25 Menit',
     cookTime: '2 Jam',
@@ -825,10 +825,8 @@ const kalimantanExtra = [
   ['Gangan Waluh Labu Kuning', 'Kalsel', 'gulai', 'labu kuning & kacang panjang', 'Sayur santan kuning ringan khas pedesaan Banjar berisi potongan labu manis, kacang panjang, dan daun katuk.']
 ]
 
-// 39 tambahan Bali & NT (+1 di baseRecipes = 40 Bali & NT)
-const baliNtExtra = [
-  ['Ayam Taliwang Lombok', 'Mataram, NTB', 'bakar', 'ayam kampung muda', 'Ayam bakar pedas khas Lombok berlumur bumbu terasi, cabai rawit, bawang putih, dan kencur yang gurih menyengat.'],
-  ['Plecing Kangkung Lombok', 'Lombok, NTB', 'tumis', 'kangkung air batang besar', 'Kangkung rebus segar disajikan dengan sambal tomat pedas terasi Lombok, kacang tanah goreng, dan perasan jeruk limau.'],
+// 39 tambahan Bali (+1 di baseRecipes = 40 Bali)
+const baliExtra = [
   ['Lawar Ayam Bali', 'Gianyar, Bali', 'tumis', 'daging ayam cincang & kacang panjang', 'Sajian tradisional Bali berupa campuran sayuran, kelapa parut bakar, dan daging cincang berbumbu Base Genep aromatik.'],
   ['Sate Lilit Ikan Tuna', 'Denpasar, Bali', 'bakar', 'daging ikan tuna giling', 'Daging ikan halus berbumbu kelapa parut dan daun jeruk yang dililitkan pada batang serai wangi lalu dibakar.'],
   ['Nasi Jinggo Bali', 'Denpasar, Bali', 'tumis', 'nasi putih bungkus daun pisang', 'Nasi porsi ringkas khas Bali lengkap dengan ayam suwir bumbu pedas, mie goreng, kering tempe, dan sambal serai.'],
@@ -840,6 +838,40 @@ const baliNtExtra = [
   ['Tipat Cantok Bali', 'Denpasar, Bali', 'tumis', 'ketupat (tipat) & tahu goreng', 'Ketupat khas Bali berisi taoge, kacang panjang, dan tahu goreng dalam siraman bumbu kacang ulek kencur gurih.'],
   ['Tum Ayam Daun Pisang', 'Badung, Bali', 'bakar', 'daging ayam cincang halus', 'Adonan daging cincang berbumbu Base Genep dan santan yang dibungkus daun pisang lalu dikukus menyerupai pepes lembut.'],
   ['Jukut Ares Batang Pisang', 'Karangasem, Bali', 'soto', 'hati batang pisang muda & tulang ayam', 'Sup tradisional Bali dari irisan tipis batang pisang muda berkuah kaldu rempah lengkap yang lembut dan menghangatkan.'],
+  ['Jukut Undis Kacang Hitam', 'Buleleng, Bali', 'soto', 'kacang hitam (undis) & daging', 'Sup kacang hitam khas Bali Utara yang dimasak lembut bersama bumbu base wangen, serai, dan daun salam.'],
+  ['Jukut Urab Kelapa Bali', 'Tabanan, Bali', 'tumis', 'sayuran rebus & kelapa parut', 'Campuran kacang panjang, tauge, dan bayam rebus berbalut bumbu kelapa parut bakar beraroma terasi dan kencur.'],
+  ['Laklak Jajanan Bali', 'Gianyar, Bali', 'kue', 'tepung beras & suji hijau', 'Kue serabi mini khas Bali berwarna hijau alami daun suji yang disajikan bersama kelapa parut dan saus gula merah kental.'],
+  ['Jaje Bendu Ketan Bali', 'Tabanan, Bali', 'kue', 'tepung ketan isi unti kelapa', 'Kudapan tradisional berkulit dadar ketan lembut berisi unti kelapa gula merah beraroma nangka atau pandan.'],
+  ['Pisang Rai Kukus Bali', 'Denpasar, Bali', 'kue', 'pisang kepok balut tepung beras', 'Potongan pisang rebus berbalut adonan tepung beras hijau pandan yang digulingkan di atas kelapa parut gurih.'],
+  ['Sate Kakul Siput Sawah', 'Ubud, Bali', 'bakar', 'daging siput sawah (kakul) bersih', 'Sate khas pedesaan Bali dengan bumbu base genep pedas manis yang dipanggang hingga harum di atas bara.'],
+  ['Nasi Campur Ayam Bali', 'Sanur, Bali', 'tumis', 'nasi putih & ayam sisit pedas', 'Nasi campur khas Bali lengkap dengan ayam suwir bumbu pedas, sate lilit, lawar kacang panjang, telur pindang, dan sambal matah.'],
+  ['Ayam Sisit Pedas Bali', 'Denpasar, Bali', 'tumis', 'dada ayam rebus suwir', 'Ayam suwir berbumbu cabai merah, terasi bakar, dan perasan jeruk limau yang wangi daun jeruk purut.'],
+  ['Ikan Bakar Jimbaran', 'Jimbaran, Bali', 'bakar', 'ikan kakap atau bawal laut', 'Ikan laut segar yang dibakar di atas sabut kelapa dengan olesan bumbu bawang putih, kunyit, dan sambal matah.'],
+  ['Komoh Daging Cincang', 'Gianyar, Bali', 'soto', 'daging cincang & rempah basa gede', 'Hidangan berkuah rempah hangat khas Bali yang kaya aroma kencur, lengkuas, dan daun salam.'],
+  ['Nasi Tepeng Gianyar', 'Gianyar, Bali', 'gulai', 'beras lembek & kacang merah', 'Bubur nasi berbumbu rempah khas Gianyar yang disajikan di atas daun pisang bersama nangka muda, kacang panjang, dan telur.'],
+  ['Rujak Kuah Pindang Bali', 'Denpasar, Bali', 'soto', 'buah mangga muda, kedondong & bengkoang', 'Rujak buah segar khas Bali dengan kuah kaldu ikan pindang berbumbu terasi dan cabai rawit yang gurih pedas.'],
+  ['Bubuh Mengguh Buleleng', 'Singaraja, Bali', 'gulai', 'beras gurih santan & ayam suwir', 'Bubur gurih khas Bali Utara yang disiram kuah ayam bersantan kental bersama urab sayur dan kacang tanah goreng.'],
+  ['Blayag Buleleng Kuah Santan', 'Singaraja, Bali', 'gulai', 'ketupat lilit janur (blayag)', 'Ketupat khas Buleleng berbentuk lonjong panjang yang disiram kuah tepung beras bersantan berbumbu gurih serta ayam suwir.'],
+  ['Lawar Plek Kuwir', 'Tabanan, Bali', 'tumis', 'daging entok cincang & kelapa', 'Lawar khas Bali dengan aroma rempah kencur kuat dan taburan bawang putih goreng renyah.'],
+  ['Pesmol Ikan Laut Bali', 'Karangasem, Bali', 'gulai', 'ikan tongkol atau tenggiri', 'Olahan ikan goreng dengan balutan bumbu kuning kemiri, kunyit, serai, dan irisan cabai utuh.'],
+  ['Sambal Embe Bawang Goreng', 'Denpasar, Bali', 'tumis', 'bawang merah, bawang putih & cabai rawit', 'Sambal khas Bali dari irisan bawang merah dan bawang putih goreng garing yang diaduk bersama terasi bakar dan jeruk limau.'],
+  ['Sate Lembat Kelapa Bali', 'Klungkung, Bali', 'bakar', 'daging sapi giling & kelapa parut', 'Sate daging giling berbumbu manis gurih ketumbar dan gula merah yang dipanggang di atas bara api.'],
+  ['Jukut Paku Tumis Terasi', 'Ubud, Bali', 'tumis', 'sayur pakis hijau muda', 'Tumisan pucuk pakis renyah khas dataran tinggi Bali dengan bumbu terasi, bawang merah, dan cabai merah.'],
+  ['Gerang Asem Ayam Bali', 'Tabanan, Bali', 'soto', 'potongan ayam kampung', 'Masakan ayam berkuah kuning segar dengan belimbing wuluh, serai, dan tomat yang ringan serta harum.'],
+  ['Sudang Lepet Ikan Kering', 'Buleleng, Bali', 'tumis', 'ikan kering tipis khas pesisir', 'Ikan kering renyah khas pesisir Bali Utara yang digoreng garing lalu disajikan dengan sambal matah segar.'],
+  ['Jaje Klepon Gianyar', 'Gianyar, Bali', 'kue', 'tepung ketan & gula bali', 'Klepon berukuran agak besar khas Bali berisi lelehan gula merah cair dengan balutan kelapa parut segar.'],
+  ['Jaje Sumping Biu Pisang', 'Badung, Bali', 'kue', 'tepung beras, santan & pisang', 'Kue nagasari tradisional Bali berbungkus daun pisang dengan isian irisan pisang raja manis dan aroma pandan.'],
+  ['Jaje Wajik Ketan Bali', 'Klungkung, Bali', 'kue', 'beras ketan & gula aren', 'Ketan manis legit yang dimasak bersama gula merah Bali dan santan kental hingga mengkilap.'],
+  ['Es Daluman Cincau Hijau', 'Denpasar, Bali', 'kue', 'daun daluman (cincau hijau)', 'Minuman tradisional penyegar khas Bali dari sari daun daluman dengan kuah santan gurih dan sirup gula merah.'],
+  ['Loloh Cemcem Penglipuran', 'Bangli, Bali', 'soto', 'daun cemcem segar', 'Minuman herbal segar khas Desa Penglipuran bercita rasa asam, manis, asin, dan sedikit pedas alami.'],
+  ['Jaje Giling-Giling Bali', 'Tabanan, Bali', 'kue', 'tepung ketan & kelapa parut', 'Kue gulung tradisional khas Bali bertekstur kenyal lembut dengan taburan kelapa parut dan siraman gula merah.'],
+  ['Tum Bebek Rempah', 'Gianyar, Bali', 'bakar', 'daging bebek cincang', 'Olahan daging bebek berbumbu rajang lengkap Bali yang dibungkus daun pisang lalu dikukus hingga harum berminyak.']
+]
+
+// 40 resep Nusa Tenggara (NTB & NTT)
+const nusaTenggaraExtra = [
+  ['Ayam Taliwang Lombok', 'Mataram, NTB', 'bakar', 'ayam kampung muda', 'Ayam bakar pedas khas Lombok berlumur bumbu terasi, cabai rawit, bawang putih, dan kencur yang gurih menyengat.'],
+  ['Plecing Kangkung Lombok', 'Lombok, NTB', 'tumis', 'kangkung air batang besar', 'Kangkung rebus segar disajikan dengan sambal tomat pedas terasi Lombok, kacang tanah goreng, dan perasan jeruk limau.'],
   ['Beberuk Terong Lombok', 'Mataram, NTB', 'tumis', 'terong bulat ungu & kacang panjang', 'Lalapan mentah segar khas suku Sasak berisi irisan terong hijau/ungu dan kacang panjang dalam siraman sambal tomat terasi.'],
   ['Sate Bulayak Sasak', 'Lombok Barat, NTB', 'bakar', 'daging sapi empuk', 'Sate khas Lombok yang disiram bumbu santan kemerahan beraroma ketumbar dan disajikan bersama lontong ketan (bulayak).'],
   ['Sate Rembiga Mataram', 'Mataram, NTB', 'bakar', 'daging sapi has dalam', 'Sate sapi tanpa kuah dengan cita rasa pedas manis legit hasil marinasi cabai merah, terasi Lombok, dan gula merah.'],
@@ -847,6 +879,17 @@ const baliNtExtra = [
   ['Ares Sayur Lombok', 'Lombok Tengah, NTB', 'gulai', 'gedebog pisang muda & santan', 'Sajian sayur berkuah santan kuning gurih berbahan batang pisang muda yang biasa hadir pada acara adat suku Sasak.'],
   ['Nasi Balap Puyung', 'Lombok Tengah, NTB', 'tumis', 'nasi putih & ayam suwir pedas', 'Nasi campur khas Desa Puyung berisi ayam suwir super pedas, kacang kedelai goreng garing, abon, dan sambal.'],
   ['Poteng Jaje Tujak Lombok', 'Lombok, NTB', 'kue', 'beras ketan & ragi manis', 'Perpaduan tape ketan hijau wangi daun saga bersama kue ketan tumbuk (jaje tujak) yang manis segar.'],
+  ['Singang Ikan Sumbawa', 'Sumbawa, NTB', 'soto', 'ikan kakap atau bandeng', 'Masakan ikan berkuah kuning segar khas Sumbawa dengan kemiri sangrai, asam jawa, belimbing wuluh, dan daun kemangi.'],
+  ['Sepat Kuah Asam Sumbawa', 'Sumbawa Besar, NTB', 'soto', 'ikan bakar & terong ungu bakar', 'Kuah segar bercita rasa asam pedas dari belimbing wuluh, mangga muda, dan bawang merah bakar yang disiram di atas ikan bakar.'],
+  ['Palumara Bandeng Bima', 'Bima, NTB', 'soto', 'ikan bandeng segar', 'Olahan ikan bandeng khas Bima berkuah kuning ringan dengan sentuhan asam jawa, kunyit, dan cabai utuh.'],
+  ['Uta Maju Mbojo Bima', 'Bima, NTB', 'gulai', 'daging sapi atau rusa & santan', 'Masakan daging khas Bima dengan bumbu rempah pekat, santan kental, dan asam jawa yang gurih hangat.'],
+  ['Kelaq Kelor Sasak', 'Lombok Timur, NTB', 'soto', 'daun kelor muda & jagung', 'Sayur bening segar khas Lombok berbahan daun kelor, labu kuning, dan bawang merah dengan aroma temu kunci.'],
+  ['Kelaq Batih Lombok', 'Lombok Barat, NTB', 'gulai', 'biji kecipir tua (batih)', 'Sayur tradisional Sasak yang memadukan biji batih empuk dengan kuah santan kuning gurih dan daun melinjo.'],
+  ['Sate Tanjung Ikan Languan', 'Lombok Utara, NTB', 'bakar', 'daging ikan cakalang atau languan', 'Sate ikan khas Tanjung Lombok Utara berbumbu santan kental, kunyit, dan cabai merah tanpa tusuk saus kacang.'],
+  ['Sate Pusut Lombok', 'Mataram, NTB', 'bakar', 'daging sapi cincang & kelapa parut', 'Sate lilit khas Lombok berbentuk pipih yang dibalut kelapa muda parut dan rempah sebelum dibakar harum.'],
+  ['Cerorot Jajanan Sasak', 'Lombok Tengah, NTB', 'kue', 'tepung beras, santan & gula aren', 'Kue tradisional manis kenyal yang dicetak dalam corong daun kelapa muda (janur) berbentuk terompet mungil.'],
+  ['Kue Bantal Ketan Pisang', 'Lombok, NTB', 'kue', 'beras ketan & kelapa parut', 'Ketan gurih isi pisang kepok manis yang dibungkus janur menyerupai bantal kecil dan diikat tali bambu.'],
+  ['Doco Mangga Muda Bima', 'Bima, NTB', 'tumis', 'mangga muda serut & terong', 'Urap segar khas Bima dari irisan mangga muda, tomat, bawang merah bakar, dan kemangi yang sangat cocok dengan ikan bakar.'],
   ['Se i Daging Asap NTT', 'Kupang, NTT', 'bakar', 'daging sapi has asap', 'Irisan tipis daging asap khas Nusa Tenggara Timur yang diasapi menggunakan kayu kesambi hingga beraroma khas dan disantap dengan sambal lu at.'],
   ['Jagung Bose Kuah Santan', 'Kupang, NTT', 'gulai', 'jagung putih pecah & kacang merah', 'Olahan jagung khas Timor yang direbus lama hingga empuk bersama kacang merah dan santan kental gurih.'],
   ['Catemak Jagung Kupang', 'Kupang, NTT', 'soto', 'jagung pipil, labu lilin & kacang hijau', 'Hidangan sayur tradisional NTT tanpa santan yang memadukan manisnya labu, kacang tanah, dan daun pepaya muda.'],
@@ -856,16 +899,17 @@ const baliNtExtra = [
   ['Jawada Kue Rambut Alor', 'Alor, NTT', 'kue', 'tepung beras & gula aren', 'Kudapan renyah berbentuk serabut halus kecokelatan yang dibuat dari adonan gula merah dan santan lalu digoreng melingkar.'],
   ['Lawar Ikan Tuna NTT', 'Larantuka, NTT', 'tumis', 'ikan tuna segar fillet', 'Olahan ikan mentah atau setengah matang khas pesisir NTT yang dimatangkan perasan jeruk nipis dan bawang goreng.'],
   ['Ubi Nuabosi Ende', 'Ende, NTT', 'kue', 'singkong khas Ende', 'Olahan ubi kayu bertekstur lembut pulen yang dikukus atau dibakar dan dinikmati bersama ikan bakar sambal tomat.'],
-  ['Singang Ikan Sumbawa', 'Sumbawa, NTB', 'soto', 'ikan kakap atau bandeng', 'Masakan ikan berkuah kuning segar khas Sumbawa dengan kemiri sangrai, asam jawa, belimbing wuluh, dan daun kemangi.'],
-  ['Sepat Kuah Asam Sumbawa', 'Sumbawa Besar, NTB', 'soto', 'ikan bakar & terong ungu bakar', 'Kuah segar bercita rasa asam pedas dari belimbing wuluh, mangga muda, dan bawang merah bakar yang disiram di atas ikan bakar.'],
-  ['Palumara Bandeng Bima', 'Bima, NTB', 'soto', 'ikan bandeng segar', 'Olahan ikan bandeng khas Bima berkuah kuning ringan dengan sentuhan asam jawa, kunyit, dan cabai utuh.'],
-  ['Jukut Undis Kacang Hitam', 'Buleleng, Bali', 'soto', 'kacang hitam (undis) & daging', 'Sup kacang hitam khas Bali Utara yang dimasak lembut bersama bumbu base wangen, serai, dan daun salam.'],
-  ['Jukut Urab Kelapa Bali', 'Tabanan, Bali', 'tumis', 'sayuran rebus & kelapa parut', 'Campuran kacang panjang, tauge, dan bayam rebus berbalut bumbu kelapa parut bakar beraroma terasi dan kencur.'],
-  ['Laklak Jajanan Bali', 'Gianyar, Bali', 'kue', 'tepung beras & suji hijau', 'Kue serabi mini khas Bali berwarna hijau alami daun suji yang disajikan bersama kelapa parut dan saus gula merah kental.'],
-  ['Jaje Bendu Ketan Bali', 'Tabanan, Bali', 'kue', 'tepung ketan isi unti kelapa', 'Kudapan tradisional berkulit dadar ketan lembut berisi unti kelapa gula merah beraroma nangka atau pandan.'],
-  ['Pisang Rai Kukus Bali', 'Denpasar, Bali', 'kue', 'pisang kepok balut tepung beras', 'Potongan pisang rebus berbalut adonan tepung beras hijau pandan yang digulingkan di atas kelapa parut gurih.'],
-  ['Sate Kakul Siput Sawah', 'Ubud, Bali', 'bakar', 'daging siput sawah (kakul) bersih', 'Sate khas pedesaan Bali dengan bumbu base genep pedas manis yang dipanggang hingga harum di atas bara.'],
-  ['Ikan Asar Sambal Colo', 'Alor, NTT', 'bakar', 'ikan tongkol asap', 'Ikan asap khas timur Indonesia yang disantap bersama sambal kecap jeruk nipis dan irisan tomat segar.']
+  ['Ikan Asar Sambal Colo', 'Alor, NTT', 'bakar', 'ikan tongkol asap', 'Ikan asap khas timur Indonesia yang disantap bersama sambal kecap jeruk nipis dan irisan tomat segar.'],
+  ['Jagung Titi Flores', 'Flores Timur, NTT', 'kue', 'jagung pulut putih sangrai', 'Camilan tradisional Flores dari biji jagung sangrai yang ditumbuk pipih di atas batu pipis hingga renyah gurih.'],
+  ['Sambal Lu at Kupang', 'Kupang, NTT', 'tumis', 'cabai rawit, jeruk purut & daun kemangi', 'Sambal khas NTT beraroma kulit jeruk purut dan daun sipa (kemangi hutan) yang difermentasi singkat bersama perasan jeruk nipis.'],
+  ['Kue Cucur Gula Lontar', 'Rote, NTT', 'kue', 'tepung beras & gula nira lontar', 'Kue cucur berserat halus khas Pulau Rote dengan aroma manis karamel khas gula air nira pohon lontar.'],
+  ['Tapa Kolo Manggarai', 'Manggarai, NTT', 'bakar', 'beras ketan hitam & putih', 'Nasi bambu tradisional yang dipanggang di atas bara api untuk disajikan bersama daging panggang pada upacara adat.'],
+  ['Daging Belacang Timor', 'Soe, NTT', 'tumis', 'daging sapi suwir & terasi', 'Olahan daging suwir goreng kering khas Timor yang dimasak bersama bawang merah, cabai rawit, dan terasi bakar.'],
+  ['Kacang Kuah Santan Sumba', 'Waingapu, NTT', 'gulai', 'kacang merah & labu kuning', 'Sajian hangat khas Sumba yang memadukan kacang merah empuk, jagung pipil, dan kuah santan berbumbu serai.'],
+  ['Nasi Kacang Merah Sumba', 'Sumba Barat, NTT', 'tumis', 'beras lokal & kacang merah', 'Nasi pulen yang dimasak bersama rebusan kacang merah dan sedikit garam untuk disantap dengan ayam bakar kampung.'],
+  ['Ikan Kuah Belimbing Kupang', 'Kupang, NTT', 'soto', 'ikan kerapu segar', 'Sup ikan bening berkuah segar dari potongan belimbing wuluh, tomat hijau, jahe, dan daun jeruk purut.'],
+  ['Kompiang Roti Wijen Flores', 'Labuan Bajo, NTT', 'kue', 'tepung terigu & biji wijen', 'Roti panggang tradisional khas Manggarai berbentuk bulat bertabur wijen yang nikmat disantap hangat dengan kopi Flores.'],
+  ['Roko-Roko Unti Sabu', 'Sabu Raijua, NTT', 'kue', 'tepung ketan & unti kelapa gula lontar', 'Kue bungkus daun pisang khas Sabu berisi parutan kelapa manis gula lontar yang gurih lembut.']
 ]
 
 export const recipes = [
@@ -874,7 +918,8 @@ export const recipes = [
   ...createRegionalRecipes('Sulawesi', sulawesiExtra, 4),
   ...createRegionalRecipes('Sumatera', sumateraExtra, 7),
   ...createRegionalRecipes('Kalimantan', kalimantanExtra, 0),
-  ...createRegionalRecipes('Bali & NT', baliNtExtra, 10)
+  ...createRegionalRecipes('Bali', baliExtra, 10),
+  ...createRegionalRecipes('Nusa Tenggara', nusaTenggaraExtra, 12)
 ]
 
 const rawCategories = [
@@ -908,10 +953,17 @@ const rawCategories = [
   },
   {
     id: 'bali',
-    name: 'Bali & NT',
-    tagline: 'Pedas Segar & Base Genep',
+    name: 'Bali',
+    tagline: 'Base Genep & Rempah Wangi',
     image: photoPool[15],
-    description: 'Diracik dengan bumbu rajang lengkap yang harum, daun pisang, dan minyak kelapa asli.'
+    description: 'Diracik dengan bumbu rajang lengkap (Base Genep), daun pisang, dan minyak kelapa asli.'
+  },
+  {
+    id: 'nusa-tenggara',
+    name: 'Nusa Tenggara',
+    tagline: 'Pedas Terasi & Asam Segar',
+    image: photoPool[14],
+    description: 'Memadukan cita rasa pedas terasi Lombok, daging asap kesambi, dan kuah asam segar pesisir.'
   }
 ]
 

@@ -7,12 +7,12 @@ import { categories } from '../data/recipes'
 <template>
   <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 py-8 sm:py-10 space-y-10">
     <PageHeader
-      title="Kategorikan Resep Dari Daerah!"
-      subtitle="Setiap pulau di kepulauan Indonesia memiliki karakter rempah, cara pengolahan, dan filosofi memasak yang berbeda."
+      title="Temukan Kekayaan Rasa di Setiap Daerah"
+      subtitle="Setiap wilayah di kepulauan Indonesia memiliki karakter rempah, cara pengolahan, dan filosofi memasak yang berbeda."
     />
 
-    <!-- 5 Kartu Pulau Vertikal -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+    <!-- 6 Kartu Daerah Vertikal -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
       <CategoryCard
         v-for="cat in categories"
         :key="cat.id"
@@ -32,7 +32,7 @@ import { categories } from '../data/recipes'
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div
           v-for="cat in categories"
           :key="`info-${cat.id}`"

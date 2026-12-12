@@ -4,7 +4,7 @@ const currentYear = new Date().getFullYear()
 const footerLinks = [
   { to: '/', label: 'Beranda' },
   { to: '/resep', label: 'Daftar Resep' },
-  { to: '/kategori', label: 'Kategori' },
+  { to: '/daerah', label: 'Daerah' },
   { to: '/favorit', label: 'Favorit' },
   { to: '/tentang', label: 'Tentang Kami' }
 ]

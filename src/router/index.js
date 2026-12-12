@@ -26,10 +26,14 @@ const routes = [
     meta: { title: 'Detail Resep - masakkin' }
   },
   {
-    path: '/kategori',
-    name: 'categories',
+    path: '/daerah',
+    name: 'regions',
     component: CategoriesView,
-    meta: { title: 'Kategori Pulau - masakkin' }
+    meta: { title: 'Daerah - masakkin' }
+  },
+  {
+    path: '/kategori',
+    redirect: '/daerah'
   },
   {
     path: '/favorit',

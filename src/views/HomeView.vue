@@ -22,7 +22,7 @@ const homeCategories = [
     name: 'Lainnya',
     tagline: `${extraCount} Resep ${extraNames}`,
     image: categories[4].image,
-    to: '/kategori',
+    to: '/daerah',
     isMoreCard: true
   }
 ]
@@ -46,8 +46,8 @@ const homeCategories = [
         <h2 class="font-display text-2xl sm:text-[32px] font-black text-[#7C3F1D] tracking-tight">
           Resep Antar Pulau
         </h2>
-        <router-link to="/kategori" class="text-xs sm:text-sm font-bold text-[#7C3F1D] hover:text-[#D66D33] transition-colors">
-          Lihat Semua Pulau &rarr;
+        <router-link to="/daerah" class="text-xs sm:text-sm font-bold text-[#7C3F1D] hover:text-[#D66D33] transition-colors">
+          Lihat Semua Daerah &rarr;
         </router-link>
       </div>
 
