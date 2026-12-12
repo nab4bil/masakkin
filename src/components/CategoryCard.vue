@@ -1,4 +1,11 @@
 <script setup>
+/**
+ * Komponen 6/14: CategoryCard (Kartu Daerah / Pulau Portrait).
+ * - [SYARAT TUBES - Komponen & Routing]: Mengarahkan pengguna langsung ke katalog terfilter
+ *   (`/resep?region=...`) atau ke rute kustom (`category.to`, mis. `/daerah` pada kartu "Lainnya").
+ * - [RUBRIK UAS - UI/UX & Tampilan Desain]: Mendukung mode `showCount` (menampilkan pil "40 Koleksi")
+ *   serta mode `isMoreCard` (menampilkan ikon panah kanan besar dalam lingkaran di tengah kartu "Lainnya").
+ */
 import { handleImageError } from '../data/recipes'
 
 defineProps({
@@ -6,6 +13,7 @@ defineProps({
     type: Object,
     required: true
   },
+  // Opsional: tampilkan jumlah resep (true di halaman /daerah, false di Beranda)
   showCount: {
     type: Boolean,
     default: false

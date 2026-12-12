@@ -1,4 +1,9 @@
 <script setup>
+/**
+ * Komponen 9/14: PageHeader (Judul & Subjudul Standar Halaman).
+ * - [SYARAT TUBES - Komponen / RUBRIK UAS - Tampilan Desain]: Komponen reusable yang dipakai di
+ *   RecipesView, CategoriesView, FavoritesView, dan AboutView agar tipografi heading antar-halaman seragam.
+ */
 defineProps({
   title: {
     type: String,

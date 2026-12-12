@@ -1,4 +1,12 @@
 <script setup>
+/**
+ * Komponen 11/14: BookmarkModal (Modal Interaktif + Form Input Catatan Resep).
+ * - [SYARAT TUBES - Interaktivitas]: Memenuhi dua contoh wajib interaktivitas sekaligus: MODAL dialog + FORM INPUT (`v-model`).
+ * - [RUBRIK UAS - Fungsionalitas & UI/UX]:
+ *   1. Mode "Simpan ke Favorit" (baru) & "Edit Catatan Favorit" (sudah tersimpan) dalam satu modal pintar.
+ *   2. Mengisi otomatis `<textarea>` dengan catatan lama melalui `watch` saat modal dibuka.
+ *   3. Menyediakan tombol hapus solid merah (`bg-red-600`) yang memicu Toast Undo, serta tampilan konfirmasi sukses singkat.
+ */
 import { ref, computed, watch } from 'vue'
 import { useBookmarks } from '../composables/useBookmarks'
 import { useBookmarkModal } from '../composables/useBookmarkModal'
@@ -9,15 +17,17 @@ const { isOpen, selectedRecipe: recipe, closeBookmarkModal } = useBookmarkModal(
 const { getBookmark, saveBookmark, removeWithUndo, isBookmarked } = useBookmarks()
 const { showToast } = useToast()
 
+// State form input catatan pribadi dan status animasi sukses
 const userNote = ref('')
 const isSuccess = ref(false)
 const successText = ref('')
 
+// Menentukan apakah resep yang dibuka di modal sudah tersimpan sebelumnya (mengubah teks tombol & memunculkan "Hapus Favorit")
 const alreadySaved = computed(() => {
   return recipe.value ? isBookmarked(recipe.value.id) : false
 })
 
-// Sinkronkan form saat modal dibuka untuk resep tertentu
+// Sinkronkan isi form saat modal dibuka atau resep berganti
 watch(
   () => [isOpen.value, recipe.value?.id],
   ([open]) => {
@@ -28,6 +38,7 @@ watch(
   }
 )
 
+// Handler submit form: simpan/perbarui ke localStorage, tampilkan state sukses 0.8 detik, lalu munculkan Toast & tutup modal
 const handleSave = () => {
   if (!recipe.value) return
 
@@ -45,6 +56,7 @@ const handleSave = () => {
   }, 800)
 }
 
+// Handler hapus dari modal: tutup modal lalu hapus resep dengan opsi Undo di ToastNotification
 const handleRemove = () => {
   if (!recipe.value) return
   const target = recipe.value
@@ -54,6 +66,7 @@ const handleRemove = () => {
 </script>
 
 <template>
+  <!-- Backdrop Modal: klik area gelap di luar kotak (@click.self) otomatis menutup modal -->
   <div
     v-if="isOpen"
     role="dialog"

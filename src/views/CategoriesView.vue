@@ -1,4 +1,11 @@
 <script setup>
+/**
+ * Halaman 4/6: CategoriesView (Route: `/daerah` - Eksplorasi Berdasarkan 6 Daerah Kepulauan).
+ * - [SYARAT TUBES - Routing & Komponen]: Menggunakan PageHeader & CategoryCard (dengan `show-count="true"`).
+ * - [SYARAT TUBES - Layout & Responsif / RUBRIK UAS - Responsivitas]:
+ *   Grid kartu portrait beradaptasi mulus: 1 kolom (mobile) -> 2 kolom (sm) -> 3 kolom (md) -> 6 kolom (lg).
+ *   Bagian "Karakteristik Cita Rasa Nusantara" menggunakan grid 1 -> 2 -> 3 kolom dengan tautan langsung ke `/resep?region=...`.
+ */
 import PageHeader from '../components/PageHeader.vue'
 import CategoryCard from '../components/CategoryCard.vue'
 import { categories } from '../data/recipes'

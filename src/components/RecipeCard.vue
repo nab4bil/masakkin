@@ -1,7 +1,14 @@
 <script setup>
+/**
+ * Komponen 5/14: RecipeCard (Kartu Resep Reusable).
+ * - [SYARAT TUBES - Komponen]: Dipakai berulang di Beranda, Katalog Resep, Detail Resep, Favorit, dan Tentang Kami.
+ * - [SYARAT TUBES - Asset Visual & RUBRIK UAS - Tampilan Desain]: Menampilkan foto rasio 4:3 (lazy-loading + fallback),
+ *   gradient overlay gelap agar teks judul selalu terbaca, badge asal daerah, hover zoom, dan tombol BookmarkButton.
+ */
 import BookmarkButton from './BookmarkButton.vue'
 import { handleImageError } from '../data/recipes'
 
+// Menerima data 1 objek resep dari parent component
 defineProps({
   recipe: {
     type: Object,

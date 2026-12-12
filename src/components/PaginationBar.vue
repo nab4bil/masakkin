@@ -1,4 +1,11 @@
 <script setup>
+/**
+ * Komponen 8/14: PaginationBar (Navigasi Halaman Katalog Resep).
+ * - [SYARAT TUBES - Interaktivitas / RUBRIK UAS - Fungsionalitas & UI/UX]:
+ *   Memecah 240 resep menjadi beberapa halaman (16 resep/halaman) agar tampilan ringan dan mudah dijelajahi.
+ *   Otomatis menyisipkan tanda "..." (ellipsis) jika jumlah halaman > 7.
+ * - [SYARAT TUBES - Framework]: Menggunakan `computed`, `defineProps`, dan `defineEmits` (Composition API).
+ */
 import { computed } from 'vue'
 
 const props = defineProps({
@@ -14,7 +21,7 @@ const props = defineProps({
 
 const emit = defineEmits(['update:currentPage'])
 
-// Buat daftar nomor halaman dengan ellipsis jika halaman banyak
+// Menghitung daftar tombol halaman (angka & ellipsis '...') secara reaktif saat currentPage/totalPages berubah
 const pageItems = computed(() => {
   const total = props.totalPages
   const current = props.currentPage

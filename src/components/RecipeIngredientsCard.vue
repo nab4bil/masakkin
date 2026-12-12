@@ -1,4 +1,10 @@
 <script setup>
+/**
+ * Komponen 12/14: RecipeIngredientsCard (Kartu Daftar Bahan & Pelengkap di Detail Resep).
+ * - [SYARAT TUBES - Komponen & Layout]: Menggunakan CSS sticky (`lg:sticky lg:top-[116px]`) di layar desktop
+ *   sehingga daftar bahan tetap terlihat saat pengguna menggulir langkah "Cara Membuat" di sebelah kanan.
+ * - [RUBRIK UAS - Struktur Proyek]: Menggabungkan array `ingredients` dan `pelengkap` lewat `computed` agar rendering DRY (rapi).
+ */
 import { computed } from 'vue'
 
 const props = defineProps({
@@ -12,6 +18,7 @@ const props = defineProps({
   }
 })
 
+// Membentuk grup daftar secara dinamis (bagian Pelengkap hanya muncul jika resep memilikinya)
 const groups = computed(() => {
   const list = [{ id: 'main', label: 'Bahan Utama:', items: props.ingredients }]
   if (props.pelengkap.length > 0) {

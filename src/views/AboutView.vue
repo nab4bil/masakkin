@@ -1,13 +1,21 @@
 <script setup>
+/**
+ * Halaman 6/6: AboutView (Route: `/tentang` - Tentang masakkin).
+ * - [SYARAT TUBES - Routing & Asset Visual / RUBRIK UAS - Konsep UI/UX]:
+ *   Menjelaskan latar belakang proyek pelestarian kuliner Nusantara, 3 pilar nilai dengan ikon SVG kustom (tanpa emoji),
+ *   statistik dinamis (`categories.length` daerah & `recipes.length` resep), serta contoh resep lintas pulau.
+ * - [SYARAT TUBES - Layout & Responsif]: Menggunakan Grid 12 kolom (7+5) di desktop yang menumpuk rapi di mobile.
+ */
 import PageHeader from '../components/PageHeader.vue'
 import RelatedRecipesSection from '../components/RelatedRecipesSection.vue'
 import { recipes, categories } from '../data/recipes'
 
-// Ambil perwakilan resep dari seluruh wilayah kepulauan (maksimal 8)
+// Ambil perwakilan resep dari seluruh wilayah kepulauan (maksimal 8 kartu) untuk section bawah
 const sampleRecipes = categories
   .flatMap(cat => recipes.filter(r => r.region === cat.name).slice(0, 2))
   .slice(0, 8)
 
+// 3 pilar keunggulan masakkin (angka daerah dan jumlah resep diambil dinamis dari data)
 const valuePillars = [
   {
     type: 'authentic',

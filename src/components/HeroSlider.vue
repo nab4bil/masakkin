@@ -1,10 +1,21 @@
 <script setup>
+/**
+ * Komponen 3/14: HeroSlider (Carousel Banner Otomatis & Manual di Beranda).
+ * - [SYARAT TUBES - Interaktivitas / RUBRIK UAS - Fungsionalitas]:
+ *   Auto-slide setiap 5 detik + kontrol manual (tombol panah kiri/kanan dan indikator titik/dots).
+ * - [SYARAT TUBES - Framework]: Menggunakan lifecycle hooks Vue 3 Composition API (onMounted & onUnmounted)
+ *   untuk memulai dan membersihkan interval timer agar hemat memori.
+ * - [RUBRIK UAS - UI/UX & Responsivitas]: Tinggi hero adaptif (360px -> 560px) dan posisi tombol CTA
+ *   "Jelajahi Resep" dikunci stabil di bawah slot teks ber-tinggi tetap agar tidak bergeser saat teks slide berubah.
+ */
 import { ref, onMounted, onUnmounted } from 'vue'
 import { heroSlides, handleImageError } from '../data/recipes'
 
+// Indeks slide yang sedang aktif (0 s.d. heroSlides.length - 1)
 const currentSlide = ref(0)
 let timer = null
 
+// Memulai atau me-reset timer perpindahan otomatis setiap 5 detik
 const startTimer = () => {
   if (timer) clearInterval(timer)
   timer = setInterval(() => {
@@ -12,31 +23,37 @@ const startTimer = () => {
   }, 5000)
 }
 
+// Navigasi manual ke slide berikutnya (modulo agar kembali ke 0 setelah slide terakhir)
 const nextSlide = () => {
   currentSlide.value = (currentSlide.value + 1) % heroSlides.length
   startTimer()
 }
 
+// Navigasi manual ke slide sebelumnya (ditambah panjang array agar tidak negatif)
 const prevSlide = () => {
   currentSlide.value = (currentSlide.value - 1 + heroSlides.length) % heroSlides.length
   startTimer()
 }
 
+// Loncat langsung ke indeks slide tertentu saat indikator dots diklik
 const goToSlide = (index) => {
   currentSlide.value = index
   startTimer()
 }
 
+// Mulai slider saat komponen terpasang di DOM
 onMounted(() => {
   startTimer()
 })
 
+// Hentikan interval saat pengguna pindah halaman agar tidak terjadi memory leak
 onUnmounted(() => {
   if (timer) clearInterval(timer)
 })
 </script>
 
 <template>
+  <!-- [SYARAT TUBES - Responsif & Asset Visual]: Hero full-width dengan tinggi responsif di mobile, tablet, & desktop -->
   <section class="relative w-full h-[360px] sm:h-[460px] md:h-[520px] lg:h-[560px] overflow-hidden bg-[#2E1C12]">
     <!-- Background Images Slides -->
     <div

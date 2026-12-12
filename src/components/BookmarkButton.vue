@@ -1,4 +1,12 @@
 <script setup>
+/**
+ * Komponen 10/14: BookmarkButton (Tombol Simpan / Edit Favorit Cepat pada Kartu).
+ * - [SYARAT TUBES - Interaktivitas / RUBRIK UAS - Fungsionalitas]:
+ *   Terhubung ke composable `useBookmarks` (untuk cek status aktif secara reaktif) dan `useBookmarkModal`
+ *   (untuk membuka modal catatan favorit).
+ * - [RUBRIK UAS - UI/UX]: Menggunakan modifier `@click.stop.prevent` agar klik tombol bookmark di atas
+ *   kartu `<router-link>` tidak ikut menavigasi ke halaman detail resep.
+ */
 import { useBookmarks } from '../composables/useBookmarks'
 import { useBookmarkModal } from '../composables/useBookmarkModal'
 
@@ -7,6 +15,7 @@ const props = defineProps({
     type: Object,
     required: true
   },
+  // Ukuran tombol: 'sm' (default untuk RecipeCard) atau 'md' (untuk kartu besar FeaturedMenuSection)
   size: {
     type: String,
     default: 'sm'

@@ -1,4 +1,12 @@
 <script setup>
+/**
+ * Halaman 5/6: FavoritesView (Route: `/favorit` - Daftar Resep Favorit Tersimpan).
+ * - [SYARAT TUBES - Interaktivitas / RUBRIK UAS - Fungsionalitas & UI/UX]:
+ *   1. Membaca koleksi tersimpan dari `useBookmarks()` (localStorage) dan menggabungkannya dengan detail resep.
+ *   2. Menyediakan tombol hapus cepat (ikon tempat sampah) dengan fitur Undo melalui ToastNotification.
+ *   3. Menyediakan tombol "Edit Catatan" untuk membuka kembali BookmarkModal beserta catatan lama pengguna.
+ *   4. Menampilkan Empty State informatif + rekomendasi 4 menu jika belum ada resep yang disimpan.
+ */
 import { computed } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import RelatedRecipesSection from '../components/RelatedRecipesSection.vue'
@@ -9,6 +17,7 @@ import { useBookmarkModal } from '../composables/useBookmarkModal'
 const { savedItems, removeWithUndo } = useBookmarks()
 const { openBookmarkModal } = useBookmarkModal()
 
+// Menggabungkan ID tersimpan (id, note, savedAt) dari localStorage dengan objek resep lengkap dari recipes.js
 const bookmarkedRecipes = computed(() => {
   return savedItems.value
     .map(item => {
@@ -23,6 +32,7 @@ const bookmarkedRecipes = computed(() => {
     .filter(Boolean)
 })
 
+// Rekomendasi 4 resep yang belum difavoritkan (ditampilkan saat halaman Favorit masih kosong)
 const recommendedRecipes = computed(() => {
   const savedIds = new Set(savedItems.value.map(i => i.id))
   return recipes.filter(r => !savedIds.has(r.id)).slice(0, 4)

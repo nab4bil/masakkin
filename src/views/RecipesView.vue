@@ -1,4 +1,12 @@
 <script setup>
+/**
+ * Halaman 2/6: RecipesView (Route: `/resep` - Katalog Seluruh 240 Resep Nusantara).
+ * - [SYARAT TUBES - Interaktivitas & Routing / RUBRIK UAS - Fungsionalitas]:
+ *   1. Membaca query URL `?q=` (dari pencarian global di TheNavbar) dan `?region=` (dari FilterBar / halaman /daerah).
+ *   2. Menyaring resep secara reaktif (computed) berdasarkan nama, daerah, kota, deskripsi, dan daftar bahan.
+ *   3. Membagi hasil menjadi halaman-halaman (paginasi 16 resep/halaman) serta otomatis kembali ke halaman 1 saat filter berubah (`watch`).
+ * - [SYARAT TUBES - Layout & Responsif]: Grid 2 kolom di mobile, 4 kolom di tablet/desktop (`grid-cols-2 md:grid-cols-4`).
+ */
 import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import PageHeader from '../components/PageHeader.vue'
@@ -10,18 +18,23 @@ import { recipes, categories } from '../data/recipes'
 const route = useRoute()
 const router = useRouter()
 
+// Daftar tombol filter daerah (dinamis dari data categories)
 const regions = ['Semua', ...categories.map(c => c.name)]
 
+// Single source of truth: kata kunci pencarian & daerah aktif dibaca langsung dari URL query agar bisa di-bookmark/share
 const search = computed(() => (route.query.q ? String(route.query.q) : ''))
 const selectedRegion = computed(() => (route.query.region ? String(route.query.region) : 'Semua'))
 
+// State paginasi (16 kartu = 4 baris x 4 kolom per halaman di desktop)
 const currentPage = ref(1)
 const perPage = 16
 
+// Setiap kali kata kunci pencarian atau daerah berubah, reset paginasi ke halaman 1 agar tidak kosong
 watch([search, selectedRegion], () => {
   currentPage.value = 1
 })
 
+// Memperbarui query ?region= di URL saat pengguna memilih pil daerah di FilterBar
 const selectRegion = (region) => {
   const nextQuery = { ...route.query }
   if (region === 'Semua') {
@@ -32,6 +45,7 @@ const selectRegion = (region) => {
   router.replace({ path: '/resep', query: nextQuery })
 }
 
+// Computed utama: menyaring 240 resep secara real-time berdasarkan daerah + kata kunci (judul, daerah, kota, deskripsi, bahan)
 const filteredRecipes = computed(() => {
   const query = search.value.toLowerCase().trim()
   const regionFilter = selectedRegion.value.toLowerCase()
@@ -54,19 +68,23 @@ const filteredRecipes = computed(() => {
   })
 })
 
+// Menghitung jumlah total halaman berdasarkan hasil filter
 const totalPages = computed(() => {
   return Math.max(1, Math.ceil(filteredRecipes.value.length / perPage))
 })
 
+// Memotong array hasil filter sesuai halaman aktif (slice)
 const paginatedRecipes = computed(() => {
   const start = (currentPage.value - 1) * perPage
   return filteredRecipes.value.slice(start, start + perPage)
 })
 
+// Penanda apakah sedang ada filter pencarian/daerah aktif (untuk menampilkan tombol "Reset Filter ✕")
 const hasActiveFilter = computed(() => {
   return Boolean(search.value.trim()) || selectedRegion.value !== 'Semua'
 })
 
+// Teks ringkasan dinamis di atas grid (contoh: "Menampilkan 1-16 dari 40 resep dari Jawa")
 const filterSummaryText = computed(() => {
   const total = filteredRecipes.value.length
   if (total === 0) return 'Tidak ada resep yang cocok'
@@ -88,11 +106,13 @@ const filterSummaryText = computed(() => {
   return `Menampilkan ${rangePart} resep Nusantara`
 })
 
+// Mengubah halaman aktif dan menggulir layar mulus ke atas
 const handlePageChange = (page) => {
   currentPage.value = page
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
+// Menghapus seluruh filter (?q= dan ?region=) sekaligus (Navbar ikut bersih lewat watcher route.query.q)
 const resetFilter = () => {
   currentPage.value = 1
   router.replace({ path: '/resep', query: {} })

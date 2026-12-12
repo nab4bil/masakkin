@@ -1,4 +1,10 @@
 <script setup>
+/**
+ * Komponen 14/14: ToastNotification (Notifikasi Umpan Balik + Aksi Undo Global).
+ * - [SYARAT TUBES - Interaktivitas / RUBRIK UAS - Fungsionalitas & UI/UX]:
+ *   Muncul melayang di pojok kanan bawah (penuh di mobile) dengan animasi transisi Vue `<transition>`
+ *   dan mendukung tombol "Urungkan" (Undo) saat pengguna menghapus resep favorit.
+ */
 import { useToast } from '../composables/useToast'
 
 const { visible, message, actionLabel, hideToast, triggerAction } = useToast()

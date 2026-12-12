@@ -1,14 +1,25 @@
 <script setup>
+/**
+ * Komponen 1/14: TheNavbar (Header & Navigasi Global).
+ * - [SYARAT TUBES - Komponen & Navigasi]: Komponen header terpisah yang berfungsi penuh untuk berpindah antar-halaman via <router-link>.
+ * - [SYARAT TUBES - Interaktivitas / RUBRIK UAS - Fungsionalitas]: Memiliki form input pencarian global yang live-sync dengan query URL (?q=).
+ * - [SYARAT TUBES - Responsif / RUBRIK UAS - Responsivitas]: Layout berubah otomatis antara desktop (search bar + nav horizontal)
+ *   dan mobile (ikon favorit + tombol hamburger dropdown).
+ */
 import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useBookmarks } from '../composables/useBookmarks'
 
 const route = useRoute()
 const router = useRouter()
+// State buka/tutup menu dropdown pada layar mobile (< md)
 const isMobileMenuOpen = ref(false)
+// State teks pencarian yang disinkronkan antara desktop & mobile input
 const searchQuery = ref('')
+// Mengambil jumlah favorit reaktif untuk badge angka di menu "Favorit"
 const { savedCount } = useBookmarks()
 
+// Data-driven navigation links agar tidak terjadi duplikasi markup antara menu desktop & mobile
 const navLinks = [
   { to: '/resep', label: 'Resep', mobileLabel: 'Resep' },
   { to: '/daerah', label: 'Daerah', mobileLabel: 'Daerah' },
@@ -16,7 +27,7 @@ const navLinks = [
   { to: '/tentang', label: 'Tentang kami', mobileLabel: 'Tentang kami' }
 ]
 
-// Sinkronkan input Navbar dengan query ?q= saat navigasi atau saat filter di-reset
+// Sinkronkan input Navbar dengan query ?q= saat navigasi atau saat filter di-reset dari halaman Katalog
 watch(
   () => route.query.q,
   (q) => {
@@ -28,6 +39,7 @@ watch(
   { immediate: true }
 )
 
+// Jika pengguna sedang berada di halaman /resep, perbarui URL query ?q= secara real-time (tanpa menambah riwayat back)
 const syncCatalogQuery = (value) => {
   if (route.path !== '/resep') return
   const nextQuery = { ...route.query }
@@ -39,17 +51,20 @@ const syncCatalogQuery = (value) => {
   router.replace({ path: '/resep', query: nextQuery })
 }
 
+// Event handler saat mengetik di kotak pencarian
 const handleInput = (event) => {
   const val = event.target.value
   searchQuery.value = val
   syncCatalogQuery(val)
 }
 
+// Menghapus isi pencarian (tombol ✕) sekaligus membersihkan filter ?q= jika sedang di /resep
 const clearSearch = () => {
   searchQuery.value = ''
   syncCatalogQuery('')
 }
 
+// Event handler saat form di-submit (Enter / klik ikon kaca pembesar): arahkan ke /resep?q=...
 const handleSearch = () => {
   const query = searchQuery.value.trim()
   const nextQuery = route.path === '/resep' ? { ...route.query } : {}
@@ -66,6 +81,8 @@ const handleSearch = () => {
 </script>
 
 <template>
+  <!-- [SYARAT TUBES - Navigasi & Responsif / RUBRIK UAS - Tampilan Desain]:
+       Header sticky berwarna peach hangat (#FFD5BE) yang selalu mudah dijangkau saat menggulir -->
   <header class="sticky top-0 z-40 bg-[#FFD5BE] border-b border-[#7C3F1D]/25">
     <div class="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12">
       <div class="flex items-center justify-between h-20 md:h-[96px] gap-4 lg:gap-6">
@@ -76,7 +93,7 @@ const handleSearch = () => {
           </span>
         </router-link>
 
-        <!-- Search Bar (Desktop Center - Satu-satunya search bar global) -->
+        <!-- [SYARAT TUBES - Interaktivitas & Responsif]: Form Pencarian Desktop (muncul mulai breakpoint md:) -->
         <form @submit.prevent="handleSearch" class="hidden md:flex items-center relative md:w-52 lg:w-[440px] xl:w-[540px]">
           <input
             :value="searchQuery"
@@ -106,7 +123,7 @@ const handleSearch = () => {
           </button>
         </form>
 
-        <!-- Desktop Navigation Links -->
+        <!-- [SYARAT TUBES - Navigasi]: Tautan Navigasi Desktop dengan indikator active-class & badge favorit reaktif -->
         <nav class="hidden md:flex items-center gap-4 lg:gap-[26px]" aria-label="Navigasi utama">
           <router-link
             v-for="link in navLinks"
@@ -125,7 +142,7 @@ const handleSearch = () => {
           </router-link>
         </nav>
 
-        <!-- Mobile Actions -->
+        <!-- [SYARAT TUBES - Responsif / RUBRIK UAS - Responsivitas]: Aksi Mobile (ikon Favorit + tombol Hamburger) -->
         <div class="flex items-center md:hidden gap-2">
           <router-link to="/favorit" class="relative p-2 text-[#7C3F1D]" aria-label="Favorit">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

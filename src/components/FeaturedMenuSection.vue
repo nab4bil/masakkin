@@ -1,8 +1,15 @@
 <script setup>
+/**
+ * Komponen 4/14: FeaturedMenuSection (Section "MENU WAJIB COBA!" di Beranda).
+ * - [SYARAT TUBES - Komponen & Layout]: Menggunakan komposisi Grid Tailwind asimetris (12 kolom di desktop:
+ *   5 kolom untuk 1 kartu besar utama + 7 kolom untuk grid 6 kartu kecil), tanpa <table>.
+ * - [SYARAT TUBES - Responsif]: Otomatis menumpuk menjadi 1 kolom di mobile/tablet dan side-by-side di desktop (lg:).
+ */
 import RecipeCard from './RecipeCard.vue'
 import BookmarkButton from './BookmarkButton.vue'
 import { handleImageError } from '../data/recipes'
 
+// Menerima 1 resep unggulan utama (featured) dan array 6 resep pendamping (items) dari HomeView via Props
 defineProps({
   featured: {
     type: Object,

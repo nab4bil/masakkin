@@ -1,6 +1,13 @@
+/**
+ * Sumber Data Terpusat (Data Layer) aplikasi masakkin.
+ * - [SYARAT TUBES - Asset Visual]: Memuat gambar lokal (soto-banjar.png, hero-ketupat.png) + kumpulan foto kuliner terverifikasi.
+ * - [RUBRIK UAS - Struktur Proyek & Keunikan Konsep]: Menyediakan 240 resep Nusantara (40 resep per daerah untuk
+ *   6 wilayah: Jawa, Sulawesi, Sumatera, Kalimantan, Bali, Nusa Tenggara) serta tips dapur dinamis sesuai jenis olahan.
+ */
 import sotoBanjarImg from '../assets/soto-banjar.png'
 import heroKetupatImg from '../assets/hero-ketupat.png'
 
+// Data 4 slide banner untuk komponen HeroSlider di halaman Beranda
 export const heroSlides = [
   {
     image: heroKetupatImg,
@@ -24,6 +31,7 @@ export const heroSlides = [
   }
 ]
 
+// Fallback otomatis jika gambar eksternal gagal dimuat, agar tidak pernah muncul ikon gambar rusak (broken image)
 export const handleImageError = (event) => {
   const img = event?.target
   if (!img || img.dataset.fallbackApplied) return
@@ -31,6 +39,7 @@ export const handleImageError = (event) => {
   img.src = sotoBanjarImg
 }
 
+// Kumpulan foto dikelompokkan per gaya masakan (soto, bakar, gulai, tumis, kue) agar visual sesuai hidangan
 const stylePhotoPools = {
   soto: [
     sotoBanjarImg,
@@ -89,6 +98,7 @@ const photoPool = [
   'https://images.unsplash.com/photo-1718942899999-b3da4177ee2a?auto=format&fit=crop&w=900&q=80' // [15] Grilled fish on banana leaf
 ]
 
+// 13 resep utama dengan takaran bahan, pelengkap, langkah, dan tips dapur mendetail (7 di antaranya featured di Beranda)
 const baseRecipes = [
   {
     id: 'soto-banjar',
@@ -632,12 +642,14 @@ const styleTemplates = {
   }
 }
 
+// Helper mengubah nama resep + daerah menjadi ID URL-friendly (slug) untuk dynamic route /resep/:id
 const slugify = (text) =>
   text
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '')
 
+// Factory generator: membentuk objek resep lengkap (termasuk bahan, langkah, foto, dan tip dinamis) dari data ringkas per daerah
 const createRegionalRecipes = (region, entries, startSeed) =>
   entries.map(([title, city, style, mainIngredient, desc], idx) => {
     const tpl = styleTemplates[style] || styleTemplates.tumis
@@ -912,6 +924,7 @@ const nusaTenggaraExtra = [
   ['Roko-Roko Unti Sabu', 'Sabu Raijua, NTT', 'kue', 'tepung ketan & unti kelapa gula lontar', 'Kue bungkus daun pisang khas Sabu berisi parutan kelapa manis gula lontar yang gurih lembut.']
 ]
 
+// Gabungan seluruh 240 resep Nusantara (13 baseRecipes + tambahan dari 6 daerah masing-masing tepat 40 resep)
 export const recipes = [
   ...baseRecipes,
   ...createRegionalRecipes('Jawa', jawaExtra, 1),
@@ -922,6 +935,7 @@ export const recipes = [
   ...createRegionalRecipes('Nusa Tenggara', nusaTenggaraExtra, 12)
 ]
 
+// Metadata 6 wilayah kepulauan Indonesia untuk halaman Daerah (/daerah) dan Beranda
 const rawCategories = [
   {
     id: 'jawa',

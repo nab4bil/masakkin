@@ -1,3 +1,9 @@
+/*
+ * Stylesheet global aplikasi masakkin.
+ * - [SYARAT TUBES - Styling / RUBRIK UAS - Tampilan Desain]: Memuat Tailwind CSS v4 (@import "tailwindcss").
+ * - [RUBRIK UAS - UI/UX & Konsep]: Menetapkan identitas warna hangat Nusantara (latar #FFFFFF, teks cokelat #7C3F1D)
+ *   serta pasangan font Inter (isi) & Montserrat (judul/heading) secara konsisten di seluruh halaman.
+ */
 @import "tailwindcss";
 
 @layer base {

@@ -1,4 +1,10 @@
 <script setup>
+/**
+ * Komponen 7/14: FilterBar (Pil Filter Daerah Interaktif di Katalog Resep).
+ * - [SYARAT TUBES - Interaktivitas & Framework]: Menerapkan komunikasi Parent <-> Child Vue 3
+ *   menggunakan `defineProps` (menerima daerah aktif & daftar daerah) dan `defineEmits` (mengirim pilihan baru ke RecipesView).
+ * - [SYARAT TUBES - Layout & Responsif]: Menggunakan `flex flex-wrap justify-center` agar tombol otomatis membungkus rapi di mobile.
+ */
 defineProps({
   selectedRegion: {
     type: String,
@@ -10,6 +16,7 @@ defineProps({
   }
 })
 
+// Event emit saat pengguna mengklik salah satu tombol daerah
 const emit = defineEmits(['update:selectedRegion'])
 </script>
 

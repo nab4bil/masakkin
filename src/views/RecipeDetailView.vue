@@ -1,4 +1,13 @@
 <script setup>
+/**
+ * Halaman 3/6: RecipeDetailView (Route Dinamis: `/resep/:id` - Halaman Detail Resep).
+ * - [SYARAT TUBES - Routing / RUBRIK UAS - Struktur Proyek & Routing]:
+ *   Mengambil parameter `:id` dari URL melalui `useRoute()` untuk menampilkan detail 1 dari 240 resep secara dinamis.
+ * - [SYARAT TUBES - Interaktivitas & Komponen]:
+ *   Memuat tombol Simpan/Edit Favorit (membuka BookmarkModal), RecipeIngredientsCard (sticky),
+ *   langkah memasak bernomor, Tips Dapur Tradisional dinamis (`recipe.tip`), dan RelatedRecipesSection.
+ * - [SYARAT TUBES - Layout & Responsif]: Grid 12 kolom di desktop (6+6 di hero, 5+7 di bahan & langkah) yang otomatis menumpuk 1 kolom di mobile.
+ */
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import RecipeIngredientsCard from '../components/RecipeIngredientsCard.vue'
@@ -11,11 +20,12 @@ const route = useRoute()
 const { isBookmarked } = useBookmarks()
 const { openBookmarkModal } = useBookmarkModal()
 
+// Mencari resep berdasarkan slug `:id` di URL (fallback ke resep pertama jika ID tidak ditemukan)
 const recipe = computed(() => {
   return recipes.find(r => r.id === route.params.id) || recipes[0]
 })
 
-// Prioritaskan resep dari pulau yang sama, lalu lengkapi hingga 8 kartu
+// Rekomendasi dinamis: prioritaskan resep dari daerah yang sama, lalu lengkapi hingga 8 kartu
 const otherRecipes = computed(() => {
   const sameRegion = recipes.filter(
     r => r.id !== recipe.value.id && r.region === recipe.value.region
@@ -26,6 +36,7 @@ const otherRecipes = computed(() => {
   return [...sameRegion, ...others].slice(0, 8)
 })
 
+// Metadata ringkas (Asal Daerah, Waktu Masak, Porsi, Tingkat Kesulitan) ditampilkan dalam 4 kolom kotak info
 const recipeMeta = computed(() => [
   { label: 'Asal Daerah', value: recipe.value.city },
   { label: 'Waktu Masak', value: `${recipe.value.prepTime} + ${recipe.value.cookTime}` },
